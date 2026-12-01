@@ -1,5 +1,7 @@
 'use client'
 
+import { getDictionary } from '@/i18n/get-dictionary'
+import { swapLocale, useLocale } from '@/i18n/use-locale'
 import {
   Disclosure,
   DisclosureButton,
@@ -7,19 +9,44 @@ import {
 } from '@headlessui/react'
 import { Bars2Icon } from '@heroicons/react/24/solid'
 import { motion } from 'framer-motion'
+import { usePathname } from 'next/navigation'
 import React from 'react'
 import { Link } from './link'
 import { Logo } from './logo'
 import { PlusGrid, PlusGridItem, PlusGridRow } from './plus-grid'
 
-const links = [
-  { href: '/about', label: 'About' },
-  { href: '/resume', label: 'Resume' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/blog', label: 'Blog' },
-]
+function useLinks() {
+  const locale = useLocale()
+  const t = getDictionary(locale)
+
+  return [
+    { href: `/${locale}/about`, label: t.nav.about },
+    { href: `/${locale}/resume`, label: t.nav.resume },
+    { href: `/${locale}/projects`, label: t.nav.projects },
+    { href: `/${locale}/blog`, label: t.nav.blog },
+  ]
+}
+
+function LocaleSwitch({ className = '' }: { className?: string }) {
+  const locale = useLocale()
+  const pathname = usePathname() ?? `/${locale}`
+  const t = getDictionary(locale)
+  const other = locale === 'fr' ? 'en' : 'fr'
+
+  return (
+    <Link
+      href={swapLocale(pathname, other)}
+      hrefLang={other}
+      className={className}
+    >
+      {t.nav.switchLocale}
+    </Link>
+  )
+}
 
 function DesktopNav() {
+  const links = useLinks()
+
   return (
     <nav className="relative hidden lg:flex">
       {links.map(({ href, label }) => (
@@ -32,15 +59,20 @@ function DesktopNav() {
           </Link>
         </PlusGridItem>
       ))}
+      <PlusGridItem className="relative flex">
+        <LocaleSwitch className="flex items-center px-4 py-3 text-base font-medium text-gray-950/60 bg-blend-multiply data-[hover]:bg-black/[2.5%] data-[hover]:text-gray-950" />
+      </PlusGridItem>
     </nav>
   )
 }
 
 function MobileNavButton() {
+  const t = getDictionary(useLocale())
+
   return (
     <DisclosureButton
       className="flex size-12 items-center justify-center self-center rounded-lg data-[hover]:bg-black/5 lg:hidden"
-      aria-label="Open main menu"
+      aria-label={t.nav.openMenu}
     >
       <Bars2Icon className="size-6" />
     </DisclosureButton>
@@ -48,6 +80,8 @@ function MobileNavButton() {
 }
 
 function MobileNav() {
+  const links = useLinks()
+
   return (
     <DisclosurePanel className="lg:hidden">
       <div className="flex flex-col gap-6 py-4">
@@ -67,6 +101,7 @@ function MobileNav() {
             </Link>
           </motion.div>
         ))}
+        <LocaleSwitch className="text-base font-medium text-gray-950/60" />
       </div>
       <div className="absolute left-1/2 w-screen -translate-x-1/2">
         <div className="absolute inset-x-0 top-0 border-t border-black/5" />
@@ -77,13 +112,16 @@ function MobileNav() {
 }
 
 export function Navbar({ banner }: { banner?: React.ReactNode }) {
+  const locale = useLocale()
+  const t = getDictionary(locale)
+
   return (
     <Disclosure as="header" className="pt-12 sm:pt-16">
       <PlusGrid>
         <PlusGridRow className="relative flex justify-between">
           <div className="relative flex gap-6">
             <PlusGridItem className="py-3">
-              <Link href="/" title="Home">
+              <Link href={`/${locale}`} title={t.nav.home}>
                 <Logo />
               </Link>
             </PlusGridItem>

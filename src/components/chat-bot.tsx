@@ -11,7 +11,7 @@ import { useEffect, useRef } from 'react'
 
 const TypingIndicator = () => (
   <div className="flex items-center space-x-1">
-    <div className="bg-primary-400 rounded-full p-0.5">
+    <div className="rounded-full p-0.5">
       <img
         alt="Riadh Benchouche"
         src="/profile.jpeg"
@@ -104,7 +104,7 @@ const ChatBot = () => {
                     </p>
                   </div>
                   <button
-                    className="bg-primary-400 hover:bg-primary-500 cursor-pointer rounded-full p-0.5"
+                    className="cursor-pointer rounded-full p-0.5 hover:bg-black/5"
                     onClick={close}
                     aria-label="Close chat"
                   >
@@ -117,7 +117,7 @@ const ChatBot = () => {
                     <div key={index} className="flex flex-col space-x-3">
                       {msg.isBot ? (
                         <div className="flex items-end space-x-1">
-                          <div className="bg-primary-400 rounded-full">
+                          <div className="rounded-full">
                             <img
                               alt="Riadh Benchouche"
                               src="/profile.jpeg"

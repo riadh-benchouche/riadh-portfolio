@@ -45,10 +45,13 @@ export const useQuestion = () => {
         const lines = chunk.split('\n')
 
         for (const line of lines) {
-          if (line.startsWith('data: ')) {
-            const data = line.slice(5)
+          if (line.startsWith('data:')) {
+            // slice(5) left a leading space and never matched the
+            // terminator, so '[DONE]' fell through to parsed.content and
+            // appended the literal word "undefined" to every answer.
+            const data = line.slice(5).trim()
 
-            if (data === '[DONE]') {
+            if (data === '[DONE]' || data === '') {
               setIsTyping(false)
               break
             }

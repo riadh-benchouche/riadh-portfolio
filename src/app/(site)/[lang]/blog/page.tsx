@@ -275,12 +275,14 @@ export default async function Blog({
 }: {
   searchParams: { [key: string]: string | string[] | undefined }
 }) {
-  let page =
-    'page' in searchParams
-      ? typeof searchParams.page === 'string' && parseInt(searchParams.page) > 1
-        ? parseInt(searchParams.page)
-        : notFound()
-      : 1
+  // ?page=1 is a legitimate URL and used to 404; only a non-numeric or
+  // out-of-range value is a real not-found.
+  let page = 1
+  if (typeof searchParams.page === 'string') {
+    const parsed = Number.parseInt(searchParams.page, 10)
+    if (!Number.isFinite(parsed) || parsed < 1) notFound()
+    page = parsed
+  }
 
   let category =
     typeof searchParams.category === 'string'

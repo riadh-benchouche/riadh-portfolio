@@ -21,14 +21,15 @@ export default function ContactForm() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!agreed) {
-      alert('Please agree to our privacy policy')
+      setError('Please confirm how your details will be used before sending.')
       return
     }
     setLoading(true)
 
     try {
-      await fetch('/api/contact', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           firstName,
           lastName,
@@ -38,8 +39,16 @@ export default function ContactForm() {
           message,
         }),
       })
+
+      // fetch only rejects on a network failure, so a 4xx/5xx used to be
+      // reported to the visitor as a success.
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`)
+      }
+
       setSuccess(true)
-    } catch (error) {
+    } catch (err) {
+      console.error('contact form:', err)
       setError('We could not send your message, please try again later')
     } finally {
       setLoading(false)
@@ -145,14 +154,8 @@ export default function ContactForm() {
                 </Switch>
               </div>
               <Label className="text-sm leading-6 text-gray-600">
-                By selecting this, you agree to our{' '}
-                <a
-                  href="/privacy-policy"
-                  className="font-semibold text-indigo-600"
-                >
-                  privacy&nbsp;policy
-                </a>
-                .
+                I use your details only to reply to this message. They are
+                never shared, sold, or added to a mailing list.
               </Label>
             </Field>
           </div>

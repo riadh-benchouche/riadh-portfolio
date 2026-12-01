@@ -9,7 +9,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Projects',
   description:
-    'We’re on a mission to transform revenue organizations by harnessing vast amounts of illegally acquired customer data.',
+    'Personal and professional projects by Riadh Benchouche — web applications, e-commerce, real-time and AI-assisted products, built end to end.',
   alternates: {
     canonical: 'https://riadhben.com/projects',
   },

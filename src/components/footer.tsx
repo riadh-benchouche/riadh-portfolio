@@ -1,4 +1,8 @@
+'use client'
+
 import { PlusGrid, PlusGridItem, PlusGridRow } from '@/components/plus-grid'
+import { getDictionary } from '@/i18n/get-dictionary'
+import { useLocale } from '@/i18n/use-locale'
 import React from 'react'
 import { Button } from './button'
 import { Container } from './container'
@@ -6,26 +10,27 @@ import { Link } from './link'
 import { Subheading } from './text'
 
 function CallToAction() {
+  const t = getDictionary(useLocale()).footer
+
   return (
     <div className="relative pb-16 pt-20 text-center sm:py-24">
       <hgroup>
-        <Subheading>Let&apos;s Work Together</Subheading>
+        <Subheading>{t.ctaSubheading}</Subheading>
         <p className="mt-6 text-3xl font-medium tracking-tight text-gray-950 sm:text-5xl">
-          Ready to bring your ideas to life?
+          {t.ctaTitleLine1}
           <br />
-          Let&apos;s build something amazing.
+          {t.ctaTitleLine2}
         </p>
       </hgroup>
       <p className="mx-auto mt-6 max-w-xs text-sm/6 text-gray-500">
-        Whether you have a project in mind or just want to chat, feel free to
-        reach out.
+{t.ctaLede}
       </p>
       <div className="mt-6">
         <Button
           className="w-full sm:w-auto"
           href="mailto:contact@riadhben.com"
         >
-          Contact Me
+          {t.ctaAction}
         </Button>
       </div>
     </div>
@@ -66,12 +71,14 @@ export function SocialIconLinkedIn(
 }
 
 function SocialLinks() {
+  const t = getDictionary(useLocale()).footer
+
   return (
     <>
       <Link
         href="https://github.com/riadh-benchouche"
         target="_blank"
-        aria-label="Visit us on github"
+        aria-label={t.github}
         className="text-gray-950 data-[hover]:text-gray-950/75"
       >
         <SocialIconGithub className="size-4" />
@@ -79,7 +86,7 @@ function SocialLinks() {
       <Link
         href="https://www.linkedin.com/in/riadh-benchouche/"
         target="_blank"
-        aria-label="Visit us on LinkedIn"
+        aria-label={t.linkedin}
         className="text-gray-950 data-[hover]:text-gray-950/75"
       >
         <SocialIconLinkedIn className="size-4" />
@@ -89,9 +96,11 @@ function SocialLinks() {
 }
 
 function Copyright() {
+  const t = getDictionary(useLocale()).footer
+
   return (
     <div className="text-sm/6 text-gray-950">
-      &copy; {new Date().getFullYear()} Riadh Benchouche. All Rights Reserved.
+      &copy; {new Date().getFullYear()} Riadh Benchouche. {t.rights}
     </div>
   )
 }

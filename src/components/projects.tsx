@@ -116,8 +116,19 @@ function ProjectCard({
     opacity.set(computeOpacity())
   })
 
+  // A project without a public link is not a link: rendering an empty
+  // href produced <a href=""> which reloaded the current page.
+  const Wrapper = ({ children }: { children: React.ReactNode }) =>
+    link ? (
+      <Link href={link} target="_blank" rel="noopener noreferrer">
+        {children}
+      </Link>
+    ) : (
+      <>{children}</>
+    )
+
   return (
-    <Link href={link}>
+    <Wrapper>
       <motion.div
         ref={ref}
         style={{ opacity }}
@@ -155,7 +166,7 @@ function ProjectCard({
           </figcaption>
         </figure>
       </motion.div>
-    </Link>
+    </Wrapper>
   )
 }
 

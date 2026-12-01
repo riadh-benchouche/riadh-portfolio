@@ -11,6 +11,7 @@ import { useCallback, useLayoutEffect, useRef } from 'react'
 import type { RectReadOnly } from 'react-use-measure'
 
 export function PostCard({
+  locale,
   date,
   slug,
   title,
@@ -20,6 +21,7 @@ export function PostCard({
   scrollX,
   ...props
 }: {
+  locale: string
   img?: string
   description: string
   date: string
@@ -79,7 +81,7 @@ export function PostCard({
       )}
       <div className="flex flex-1 flex-col p-8">
         <div className="mt-2 text-base/7 font-medium">
-          <Link href={`/blog/${slug}`}>
+          <Link href={`/${locale}/blog/${slug}`}>
             <span className="absolute inset-0" />
             {title}
           </Link>

@@ -42,7 +42,7 @@ export async function POST(request: Request) {
               ),
             )
           }
-          controller.enqueue(textEncoder.encode('data:"[DONE]"\n\n'))
+          controller.enqueue(textEncoder.encode('data: [DONE]\n\n'))
           controller.close()
         } catch (error) {
           controller.error(error)

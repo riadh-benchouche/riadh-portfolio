@@ -109,7 +109,7 @@ export default async function BlogPost({
               </li>
               <li className="rounded-md border border-gray-300 p-1">
                 <Link
-                  href={`https://twitter.com/intent/tweet?text=${post.title}&url=${shareUrl}`}
+                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title ?? '')}&url=${shareUrl}`}
                   target="_blank"
                   aria-label="Share on X"
                   className="text-gray-400 data-[hover]:text-gray-600"

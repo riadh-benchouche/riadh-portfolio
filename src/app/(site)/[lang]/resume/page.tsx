@@ -226,7 +226,7 @@ function Skills() {
     {
       skill: 'Frontend Development',
       subSkills: [
-        'Vue.js,',
+        'Vue.js',
         'React.js',
         'Next.js',
         'Nuxt.js',
@@ -392,7 +392,7 @@ function HeaderInfo() {
                 <Link
                   href="https://linkedin.com/in/riadh-benchouche"
                   target="_blank"
-                  aria-label="Visit us on github"
+                  aria-label="Visit my LinkedIn profile"
                   className="flex items-center gap-x-2 text-gray-950 data-[hover]:text-gray-950/75"
                 >
                   <SocialIconLinkedIn className="size-5" />
@@ -401,7 +401,7 @@ function HeaderInfo() {
                 <Link
                   href="https://github.com/riadh-benchouche"
                   target="_blank"
-                  aria-label="Visit us on github"
+                  aria-label="Visit my GitHub profile"
                   className="flex items-center gap-x-2 text-gray-950 data-[hover]:text-gray-950/75"
                 >
                   <SocialIconGithub className="size-5" />

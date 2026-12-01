@@ -1,6 +1,8 @@
 'use client'
 
 import { PostCard } from '@/components/post-card'
+import { getDictionary } from '@/i18n/get-dictionary'
+import { useLocale } from '@/i18n/use-locale'
 import { image } from '@/sanity/image'
 import { getFeaturedPosts } from '@/sanity/queries'
 import * as Headless from '@headlessui/react'
@@ -15,18 +17,18 @@ import { Link } from './link'
 import { Heading, Subheading } from './text'
 
 function CallToAction() {
+  const locale = useLocale()
+  const t = getDictionary(locale).featured
+
   return (
     <div>
-      <p className="max-w-sm text-sm/6 text-gray-600">
-        Join a community of developers shaping the future with Next.js and
-        modern technologies.
-      </p>
+      <p className="max-w-sm text-sm/6 text-gray-600">{t.lede}</p>
       <div className="mt-2">
         <Link
-          href="/blog"
+          href={`/${locale}/blog`}
           className=" inline-flex items-center gap-2 text-sm/6 font-medium text-pink-600"
         >
-          Explore More Articles
+          {t.action}
           <ArrowLongRightIcon className="size-5" />
         </Link>
       </div>
@@ -35,6 +37,8 @@ function CallToAction() {
 }
 
 export function FeaturedPosts() {
+  let locale = useLocale()
+  let t = getDictionary(locale).featured
   let [posts, setPosts] = useState([])
   let scrollRef = useRef<HTMLDivElement | null>(null)
   let { scrollX } = useScroll({ container: scrollRef })
@@ -60,9 +64,9 @@ export function FeaturedPosts() {
     <div className="overflow-hidden py-32">
       <Container>
         <div ref={setReferenceWindowRef}>
-          <Subheading>Explore</Subheading>
+          <Subheading>{t.subheading}</Subheading>
           <Heading as="h3" className="mt-2">
-            Discover featured articles.
+            {t.heading}
           </Heading>
         </div>
       </Container>
@@ -79,6 +83,7 @@ export function FeaturedPosts() {
           ({ slug, publishedAt, excerpt, mainImage, title }, postIndex) => (
             <PostCard
               key={postIndex}
+              locale={locale}
               slug={slug}
               date={dayjs(publishedAt).format('dddd, MMMM D, YYYY')}
               title={title || ''}
@@ -101,7 +106,7 @@ export function FeaturedPosts() {
                 key={postIndex}
                 onClick={() => scrollTo(postIndex)}
                 data-active={activeIndex === postIndex ? true : undefined}
-                aria-label={`Scroll to post from ${slug}`}
+                aria-label={t.scrollTo.replace('{slug}', String(postIndex + 1))}
                 className={clsx(
                   'size-2.5 rounded-full border border-transparent bg-gray-300 transition',
                   'data-[active]:bg-gray-400 data-[hover]:bg-gray-400',
